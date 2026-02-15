@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CRIME TRACK</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-header">
+            <div class="nav-brand">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <path d="M16 2L3 9V15C3 22.5 8 28.5 16 30C24 28.5 29 22.5 29 15V9L16 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <circle cx="16" cy="16" r="4" fill="currentColor"/>
+                    </svg>
+                </div>
+                <span class="brand-text">CRIME TRACK</span>
+            </div>
+            <div class="admin-info">
+                <p class="admin-label">System Control Authority</p>
+                <p class="admin-name" id="adminNameDisplay"></p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-view="dashboard">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <rect x="3" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="2"/>
+                    <rect x="11" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="2"/>
+                    <rect x="3" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="2"/>
+                    <rect x="11" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-view="reports">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M5 3H15C15.55 3 16 3.45 16 4V16C16 16.55 15.55 17 15 17H5C4.45 17 4 16.55 4 16V4C4 3.45 4.45 3 5 3Z" stroke="currentColor" stroke-width="2"/>
+                    <path d="M7 7H13M7 10H13M7 13H10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>All Reports</span>
+            </a>
+            <a href="#" class="nav-item" data-view="stations">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <rect x="4" y="4" width="12" height="12" rx="1" stroke="currentColor" stroke-width="2"/>
+                    <path d="M8 4V16M12 4V16M4 8H16M4 12H16" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>Station Management</span>
+            </a>
+            <a href="#" class="nav-item" data-view="emergency">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="2"/>
+                    <path d="M10 7V11M10 13V14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>Emergency Alerts</span>
+                <span class="badge" id="emergencyBadge">0</span>
+            </a>
+            <a href="#" class="nav-item" data-view="police">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="2"/>
+                    <path d="M4 17C4 14 6.5 12 10 12C13.5 12 16 14 16 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>Police Management</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="admin-user-info">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="11" r="5" stroke="currentColor" stroke-width="2"/>
+                    <path d="M7 26C7 21 11 18 16 18C21 18 25 21 25 26" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div>
+                    <p class="admin-user-name" id="adminUserName"></p>
+                    <p class="admin-user-role">System Administrator</p>
+                </div>
+            </div>
+            <button id="adminLogoutBtn" class="btn btn-outline-small btn-full">Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <header class="admin-header">
+            <div>
+                <h1 class="page-title">System Dashboard</h1>
+                <p class="page-subtitle">Overview and management of CRIME TRACK system</p>
+            </div>
+            <div class="header-actions">
+                <div class="last-updated">
+                    Last updated: <span id="lastUpdated"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard View -->
+        <div class="content-view active" data-view="dashboard">
+            <!-- System Statistics -->
+            <div class="stats-grid-admin">
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-primary">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M9 2H15C16.1 2 17 2.9 17 4V20C17 21.1 16.1 22 15 22H9C7.9 22 7 21.1 7 20V4C7 2.9 7.9 2 9 2Z" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <p class="stat-label">Total Reports</p>
+                        <p class="stat-value" id="totalReports">0</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-danger">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 8V13M12 16V17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <p class="stat-label">Emergency Alerts</p>
+                        <p class="stat-value" id="totalEmergencies">0</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-warning">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 7V13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <p class="stat-label">Active Cases</p>
+                        <p class="stat-value" id="activeCases">0</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-success">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                            <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <p class="stat-label">Closed Cases</p>
+                        <p class="stat-value" id="closedCases">0</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-info">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect x="4" y="6" width="16" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <path d="M8 6V4M16 6V4M4 10H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <p class="stat-label">Police Stations</p>
+                        <p class="stat-value" id="totalStations">3</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Overview Sections -->
+            <div class="dashboard-grid">
+                <!-- Recent Activity -->
+                <div class="dashboard-card">
+                    <h3 class="card-header">Recent Reports (FCFS)</h3>
+                    <div id="recentReports" class="activity-list">
+                        <!-- Will be populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Station Overview -->
+                <div class="dashboard-card">
+                    <h3 class="card-header">Station Overview</h3>
+                    <div id="stationOverview" class="station-list">
+                        <!-- Will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- All Reports View -->
+        <div class="content-view" data-view="reports">
+            <div class="reports-header">
+                <h2 class="section-title-admin">All Crime Reports</h2>
+                <div class="filter-controls">
+                    <select id="stationFilter" class="filter-select">
+                        <option value="">All Stations</option>
+                        <option value="Station 1">Station 1</option>
+                        <option value="Station 2">Station 2</option>
+                        <option value="Station 3">Station 3</option>
+                    </select>
+                    <select id="statusFilterAdmin" class="filter-select">
+                        <option value="">All Statuses</option>
+                        <option value="Reported">Reported</option>
+                        <option value="Under Investigation">Under Investigation</option>
+                        <option value="Closed">Closed</option>
+                    </select>
+                    <select id="sortOrderAdmin" class="filter-select">
+                        <option value="fcfs">FCFS (Oldest First)</option>
+                        <option value="recent">Most Recent</option>
+                    </select>
+                </div>
+            </div>
+            <div id="allReportsAdmin" class="reports-table">
+                <!-- Reports table will be populated by JS -->
+            </div>
+        </div>
+
+        <!-- Station Management View -->
+        <div class="content-view" data-view="stations">
+            <h2 class="section-title-admin">Station Management</h2>
+            
+            <div class="station-grid">
+                <div class="station-card" data-station="Station 1">
+                    <div class="station-header">
+                        <h3>Station 1 - Central District</h3>
+                        <span class="station-badge station-active">Active</span>
+                    </div>
+                    <div class="station-stats">
+                        <div class="station-stat">
+                            <span class="stat-label">Coverage Areas:</span>
+                            <span class="stat-value">Area A, Area B</span>
+                        </div>
+                        <div class="station-stat">
+                            <span class="stat-label">Total Reports:</span>
+                            <span class="stat-value" id="station1Reports">0</span>
+                        </div>
+                        <div class="station-stat">
+                            <span class="stat-label">Active Cases:</span>
+                            <span class="stat-value" id="station1Active">0</span>
+                        </div>
+                    </div>
+                    <div class="station-actions">
+                        <button class="btn btn-outline-small" onclick="viewStationReports('Station 1')">View Reports</button>
+                        <button class="btn btn-outline-small btn-danger" onclick="toggleStationStatus('Station 1')">Disable</button>
+                    </div>
+                </div>
+
+                <div class="station-card" data-station="Station 2">
+                    <div class="station-header">
+                        <h3>Station 2 - East District</h3>
+                        <span class="station-badge station-active">Active</span>
+                    </div>
+                    <div class="station-stats">
+                        <div class="station-stat">
+                            <span class="stat-label">Coverage Areas:</span>
+                            <span class="stat-value">Area C, Area D</span>
+                        </div>
+                        <div class="station-stat">
+                            <span class="stat-label">Total Reports:</span>
+                            <span class="stat-value" id="station2Reports">0</span>
+                        </div>
+                        <div class="station-stat">
+                            <span class="stat-label">Active Cases:</span>
+                            <span class="stat-value" id="station2Active">0</span>
+                        </div>
+                    </div>
+                    <div class="station-actions">
+                        <button class="btn btn-outline-small" onclick="viewStationReports('Station 2')">View Reports</button>
+                        <button class="btn btn-outline-small btn-danger" onclick="toggleStationStatus('Station 2')">Disable</button>
+                    </div>
+                </div>
+
+                <div class="station-card" data-station="Station 3">
+                    <div class="station-header">
+                        <h3>Station 3 - West District</h3>
+                        <span class="station-badge station-active">Active</span>
+                    </div>
+                    <div class="station-stats">
+                        <div class="station-stat">
+                            <span class="stat-label">Coverage Areas:</span>
+                            <span class="stat-value">Area E, Area F</span>
+                        </div>
+                        <div class="station-stat">
+                            <span class="stat-label">Total Reports:</span>
+                            <span class="stat-value" id="station3Reports">0</span>
+                        </div>
+                        <div class="station-stat">
+                            <span class="stat-label">Active Cases:</span>
+                            <span class="stat-value" id="station3Active">0</span>
+                        </div>
+                    </div>
+                    <div class="station-actions">
+                        <button class="btn btn-outline-small" onclick="viewStationReports('Station 3')">View Reports</button>
+                        <button class="btn btn-outline-small btn-danger" onclick="toggleStationStatus('Station 3')">Disable</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Alerts View -->
+        <div class="content-view" data-view="emergency">
+            <h2 class="section-title-admin">🚨 Emergency Alerts</h2>
+            <div id="emergencyListAdmin" class="emergency-list">
+                <!-- Emergency alerts will be populated by JS -->
+            </div>
+        </div>
+
+        <!-- Police Management View -->
+        <div class="content-view" data-view="police">
+            <div class="police-management-header">
+                <h2 class="section-title-admin">Police Account Management</h2>
+                <button class="btn btn-primary" onclick="showAddPoliceModal()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 5V15M5 10H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>Add New Station</span>
+                </button>
+            </div>
+
+            <div id="policeAccountsList" class="police-accounts-grid">
+                <!-- Police accounts will be populated by JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Report Detail Modal -->
+    <div id="reportModalAdmin" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="modalTitleAdmin">Report Details</h2>
+                <button class="modal-close" id="closeModalAdmin">×</button>
+            </div>
+            <div class="modal-body" id="modalBodyAdmin">
+                <!-- Report details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeReportModal()">Close</button>
+                <button class="btn btn-danger" id="deleteReportBtn">Delete Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Police Station Modal -->
+    <div id="addPoliceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Police Station</h2>
+                <button class="modal-close" onclick="closeAddPoliceModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="addPoliceForm">
+                    <div class="form-group">
+                        <label for="newStationName">Station Name</label>
+                        <input type="text" id="newStationName" class="form-input" placeholder="e.g., Station 4" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newStationUsername">Username</label>
+                        <input type="text" id="newStationUsername" class="form-input" placeholder="e.g., admin4" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newStationPassword">Password</label>
+                        <input type="password" id="newStationPassword" class="form-input" placeholder="Enter password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newStationArea">Coverage Area</label>
+                        <input type="text" id="newStationArea" class="form-input" placeholder="e.g., Area G, Area H" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeAddPoliceModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="addNewPoliceStation()">Add Station</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        /**
+         * ADMIN DASHBOARD LOGIC
+         * 
+         * This implements the admin control panel for system-wide management.
+         * 
+         * Features:
+         * - View all reports from all stations (FCFS ordering)
+         * - Monitor emergency alerts across system
+         * - Manage police station accounts
+         * - Update report statuses
+         * - Delete fake/spam reports
+         * - System statistics and analytics
+         * 
+         * Role Protection:
+         * - Checks sessionStorage for admin role
+         * - Redirects to login if not authenticated as admin
+         */
+
+        // ===== AUTHENTICATION CHECK =====
+        // Protect admin pages - only admin role can access
+        const userRole = sessionStorage.getItem('userRole');
+        const adminUsername = sessionStorage.getItem('adminUsername');
+
+        if (userRole !== 'admin' || !adminUsername) {
+            // Not authenticated as admin - redirect to login
+            window.location.href = 'admin-login.html';
+        }
+
+        // Display admin username
+        document.getElementById('adminNameDisplay').textContent = adminUsername;
+        document.getElementById('adminUserName').textContent = adminUsername;
+
+        // ===== UPDATE TIMESTAMP =====
+        function updateLastUpdated() {
+            const now = new Date();
+            document.getElementById('lastUpdated').textContent = now.toLocaleTimeString();
+        }
+        updateLastUpdated();
+        setInterval(updateLastUpdated, 60000);
+
+        // ===== LOGOUT =====
+        document.getElementById('adminLogoutBtn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to logout?')) {
+                sessionStorage.clear();
+                window.location.href = 'index.html';
+            }
+        });
+
+        // ===== VIEW SWITCHING =====
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const view = this.dataset.view;
+                
+                // Update active nav item
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Switch content view
+                document.querySelectorAll('.content-view').forEach(content => content.classList.remove('active'));
+                document.querySelector(`.content-view[data-view="${view}"]`).classList.add('active');
+                
+                // Update page title
+                const titles = {
+                    dashboard: 'System Dashboard',
+                    reports: 'All Reports',
+                    stations: 'Station Management',
+                    emergency: 'Emergency Alerts',
+                    police: 'Police Management'
+                };
+                document.querySelector('.page-title').textContent = titles[view];
+                
+                // Load data for specific views
+                if (view === 'reports') loadAllReports();
+                if (view === 'stations') loadStationStats();
+                if (view === 'emergency') loadEmergencyAlerts();
+                if (view === 'police') loadPoliceAccounts();
+            });
+        });
+
+        // ===== LOAD DASHBOARD DATA =====
+        function loadDashboardData() {
+            /**
+             * Retrieves all data from localStorage and calculates system-wide statistics
+             * This provides the admin with a complete overview of the system
+             */
+            const allReports = JSON.parse(localStorage.getItem('crimeReports') || '[]');
+            const allEmergencies = JSON.parse(localStorage.getItem('emergencyAlerts') || '[]');
+            
+            // Update statistics
+            document.getElementById('totalReports').textContent = allReports.length;
+            document.getElementById('totalEmergencies').textContent = allEmergencies.length;
+            document.getElementById('activeCases').textContent = allReports.filter(r => r.status !== 'Closed').length;
+            document.getElementById('closedCases').textContent = allReports.filter(r => r.status === 'Closed').length;
+            document.getElementById('emergencyBadge').textContent = allEmergencies.filter(e => e.status === 'Active').length;
+            
+            // Load recent reports (FCFS - oldest first, but display last 5)
+            loadRecentReports(allReports);
+            
+            // Load station overview
+            loadStationOverview(allReports);
+        }
+
+        function loadRecentReports(reports) {
+            /**
+             * Displays recent reports in FCFS order
+             * FCFS: First Come First Serve - sorts by timestamp ascending
+             */
+            const container = document.getElementById('recentReports');
+            
+            if (reports.length === 0) {
+                container.innerHTML = '<div class="empty-state">No reports yet</div>';
+                return;
+            }
+            
+            // Sort by FCFS (oldest first) and take last 5 for "recent"
+            const sortedReports = [...reports].sort((a, b) => 
+                new Date(a.timestamp) - new Date(b.timestamp)
+            ).slice(-5).reverse();
+            
+            container.innerHTML = sortedReports.map(report => `
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <rect x="2" y="2" width="12" height="12" rx="1" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-title">${report.crimeTitle}</p>
+                        <p class="activity-meta">
+                            ${report.crimeId} • ${report.assignedStation} • 
+                            ${new Date(report.timestamp).toLocaleDateString()}
+                        </p>
+                    </div>
+                    <span class="status-badge status-${report.status.toLowerCase().replace(' ', '-')}">${report.status}</span>
+                </div>
+            `).join('');
+        }
+
+        function loadStationOverview(reports) {
+            const container = document.getElementById('stationOverview');
+            const stations = ['Station 1', 'Station 2', 'Station 3'];
+            
+            container.innerHTML = stations.map(station => {
+                const stationReports = reports.filter(r => r.assignedStation === station);
+                const activeCount = stationReports.filter(r => r.status !== 'Closed').length;
+                
+                return `
+                    <div class="station-item">
+                        <div class="station-item-header">
+                            <h4>${station}</h4>
+                            <span class="station-count">${stationReports.length}</span>
+                        </div>
+                        <div class="station-item-stats">
+                            <span>Active: ${activeCount}</span>
+                            <span>Closed: ${stationReports.length - activeCount}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ===== LOAD ALL REPORTS =====
+        function loadAllReports() {
+            /**
+             * Loads and displays ALL reports from ALL stations
+             * Admin has system-wide visibility unlike police who see only their station
+             * Supports filtering by station and status
+             * Supports FCFS and recent sorting
+             */
+            const allReports = JSON.parse(localStorage.getItem('crimeReports') || '[]');
+            const stationFilter = document.getElementById('stationFilter').value;
+            const statusFilter = document.getElementById('statusFilterAdmin').value;
+            const sortOrder = document.getElementById('sortOrderAdmin').value;
+            
+            let filteredReports = allReports;
+            
+            // Apply station filter
+            if (stationFilter) {
+                filteredReports = filteredReports.filter(r => r.assignedStation === stationFilter);
+            }
+            
+            // Apply status filter
+            if (statusFilter) {
+                filteredReports = filteredReports.filter(r => r.status === statusFilter);
+            }
+            
+            // Apply sorting
+            if (sortOrder === 'fcfs') {
+                // FCFS: oldest first (timestamp ascending)
+                filteredReports.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+            } else {
+                // Recent: newest first (timestamp descending)
+                filteredReports.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            }
+            
+            const container = document.getElementById('allReportsAdmin');
+            
+            if (filteredReports.length === 0) {
+                container.innerHTML = '<div class="empty-state">No reports found</div>';
+                return;
+            }
+            
+            container.innerHTML = `
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Crime ID</th>
+                            <th>Citizen Name</th>
+                            <th>Mobile</th>
+                            <th>Location</th>
+                            <th>Station</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${filteredReports.map(report => `
+                            <tr>
+                                <td><strong>${report.crimeId}</strong></td>
+                                <td>${report.fullName}</td>
+                                <td>+91 ${report.citizenMobile}</td>
+                                <td>${report.location}</td>
+                                <td>${report.assignedStation}</td>
+                                <td>${new Date(report.timestamp).toLocaleDateString()}</td>
+                                <td><span class="status-badge status-${report.status.toLowerCase().replace(' ', '-')}">${report.status}</span></td>
+                                <td>
+                                    <button class="btn btn-outline-small" onclick="viewReportAdmin('${report.crimeId}')">View</button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // Filter handlers
+        document.getElementById('stationFilter')?.addEventListener('change', loadAllReports);
+        document.getElementById('statusFilterAdmin')?.addEventListener('change', loadAllReports);
+        document.getElementById('sortOrderAdmin')?.addEventListener('change', loadAllReports);
+
+        // ===== VIEW REPORT DETAILS =====
+        window.viewReportAdmin = function(crimeId) {
+            const allReports = JSON.parse(localStorage.getItem('crimeReports') || '[]');
+            const report = allReports.find(r => r.crimeId === crimeId);
+            
+            if (!report) return;
+            
+            const modal = document.getElementById('reportModalAdmin');
+            const modalBody = document.getElementById('modalBodyAdmin');
+            
+            modalBody.innerHTML = `
+                <div class="report-detail">
+                    <div class="detail-section">
+                        <h3>Case Information</h3>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <label>Crime ID:</label>
+                                <span>${report.crimeId}</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Status:</label>
+                                <select class="status-select" data-crime-id="${report.crimeId}">
+                                    <option value="Reported" ${report.status === 'Reported' ? 'selected' : ''}>Reported</option>
+                                    <option value="Under Investigation" ${report.status === 'Under Investigation' ? 'selected' : ''}>Under Investigation</option>
+                                    <option value="Closed" ${report.status === 'Closed' ? 'selected' : ''}>Closed</option>
+                                </select>
+                            </div>
+                            <div class="detail-item">
+                                <label>Assigned Station:</label>
+                                <span>${report.assignedStation}</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Reported:</label>
+                                <span>${new Date(report.timestamp).toLocaleString()}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3>Citizen Information</h3>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <label>Name:</label>
+                                <span>${report.fullName}</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Mobile:</label>
+                                <span>+91 ${report.citizenMobile}</span>
+                            </div>
+                            <div class="detail-item full-width">
+                                <label>Address:</label>
+                                <span>${report.address}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3>Incident Details</h3>
+                        <div class="detail-grid">
+                            <div class="detail-item full-width">
+                                <label>Title:</label>
+                                <span>${report.crimeTitle}</span>
+                            </div>
+                            <div class="detail-item full-width">
+                                <label>Description:</label>
+                                <p>${report.crimeDescription}</p>
+                            </div>
+                            <div class="detail-item">
+                                <label>Date:</label>
+                                <span>${report.incidentDate}</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Time:</label>
+                                <span>${report.incidentTime}</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Location:</label>
+                                <span>${report.location}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3>Additional Information</h3>
+                        <div class="detail-grid">
+                            <div class="detail-item full-width">
+                                <label>Suspect Details:</label>
+                                <p>${report.suspectDetails}</p>
+                            </div>
+                            <div class="detail-item full-width">
+                                <label>Witness Details:</label>
+                                <p>${report.witnessDetails}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.add('show');
+            
+            // Status change handler
+            document.querySelector('.status-select').addEventListener('change', function() {
+                updateReportStatusAdmin(this.dataset.crimeId, this.value);
+            });
+            
+            // Delete button handler
+            document.getElementById('deleteReportBtn').onclick = function() {
+                deleteReport(crimeId);
+            };
+        };
+
+        // ===== UPDATE REPORT STATUS =====
+        function updateReportStatusAdmin(crimeId, newStatus) {
+            /**
+             * Admin can update status of any report from any station
+             */
+            let reports = JSON.parse(localStorage.getItem('crimeReports') || '[]');
+            const index = reports.findIndex(r => r.crimeId === crimeId);
+            
+            if (index !== -1) {
+                reports[index].status = newStatus;
+                reports[index].lastUpdated = new Date().toISOString();
+                localStorage.setItem('crimeReports', JSON.stringify(reports));
+                
+                showNotification(`Report ${crimeId} status updated to: ${newStatus}`);
+                loadDashboardData();
+                loadAllReports();
+            }
+        }
+
+        // ===== DELETE REPORT =====
+        function deleteReport(crimeId) {
+            /**
+             * Admin can delete fake/spam reports
+             * This removes the report from localStorage permanently
+             */
+            if (!confirm('Are you sure you want to delete this report? This action cannot be undone.')) {
+                return;
+            }
+            
+            let reports = JSON.parse(localStorage.getItem('crimeReports') || '[]');
+            reports = reports.filter(r => r.crimeId !== crimeId);
+            localStorage.setItem('crimeReports', JSON.stringify(reports));
+            
+            showNotification('Report deleted successfully', 'success');
+            closeReportModal();
+            loadDashboardData();
+            loadAllReports();
+        }
+
+        // ===== CLOSE MODAL =====
+        function closeReportModal() {
+            document.getElementById('reportModalAdmin').classList.remove('show');
+        }
+
+        document.getElementById('closeModalAdmin').addEventListener('click', closeReportModal);
+
+        // ===== LOAD STATION STATS =====
+        function loadStationStats() {
+            const allReports = JSON.parse(localStorage.getItem('crimeReports') || '[]');
+            
+            ['Station 1', 'Station 2', 'Station 3'].forEach((station, index) => {
+                const stationReports = allReports.filter(r => r.assignedStation === station);
+                const activeReports = stationReports.filter(r => r.status !== 'Closed');
+                
+                document.getElementById(`station${index + 1}Reports`).textContent = stationReports.length;
+                document.getElementById(`station${index + 1}Active`).textContent = activeReports.length;
+            });
+        }
+
+        // ===== STATION ACTIONS =====
+        window.viewStationReports = function(station) {
+            document.getElementById('stationFilter').value = station;
+            document.querySelector('.nav-item[data-view="reports"]').click();
+        };
+
+        window.toggleStationStatus = function(station) {
+            /**
+             * Simulates enabling/disabling a station
+             * In production, this would update backend configuration
+             */
+            const card = document.querySelector(`.station-card[data-station="${station}"]`);
+            const badge = card.querySelector('.station-badge');
+            const button = card.querySelector('.btn-danger');
+            
+            if (badge.classList.contains('station-active')) {
+                if (confirm(`Disable ${station}? New reports won't be routed here.`)) {
+                    badge.classList.remove('station-active');
+                    badge.classList.add('station-inactive');
+                    badge.textContent = 'Inactive';
+                    button.textContent = 'Enable';
+                    button.classList.remove('btn-danger');
+                    button.classList.add('btn-success');
+                    showNotification(`${station} has been disabled`);
+                }
+            } else {
+                badge.classList.remove('station-inactive');
+                badge.classList.add('station-active');
+                badge.textContent = 'Active';
+                button.textContent = 'Disable';
+                button.classList.remove('btn-success');
+                button.classList.add('btn-danger');
+                showNotification(`${station} has been enabled`);
+            }
+        };
+
+        // ===== LOAD EMERGENCY ALERTS =====
+        function loadEmergencyAlerts() {
+            const allEmergencies = JSON.parse(localStorage.getItem('emergencyAlerts') || '[]');
+            const container = document.getElementById('emergencyListAdmin');
+            
+            if (allEmergencies.length === 0) {
+                container.innerHTML = '<div class="empty-state">No emergency alerts</div>';
+                return;
+            }
+            
+            container.innerHTML = allEmergencies.map(emergency => `
+                <div class="emergency-card ${emergency.status === 'Resolved' ? 'emergency-resolved' : ''}">
+                    <div class="emergency-header">
+                        <span class="emergency-id">${emergency.id}</span>
+                        <span class="priority-badge ${emergency.status === 'Resolved' ? 'priority-resolved' : ''}">
+                            ${emergency.status === 'Resolved' ? 'RESOLVED' : 'HIGH PRIORITY'}
+                        </span>
+                    </div>
+                    <div class="emergency-details">
+                        <div class="detail-row">
+                            <strong>Station:</strong> ${emergency.assignedStation}
+                        </div>
+                        <div class="detail-row">
+                            <strong>Location:</strong> ${emergency.location}
+                        </div>
+                        <div class="detail-row">
+                            <strong>Contact:</strong> +91 ${emergency.citizenMobile}
+                        </div>
+                        <div class="detail-row">
+                            <strong>Details:</strong> ${emergency.details}
+                        </div>
+                        <div class="detail-row">
+                            <strong>Time:</strong> ${new Date(emergency.timestamp).toLocaleString()}
+                        </div>
+                    </div>
+                    ${emergency.status === 'Active' ? `
+                        <button class="btn btn-emergency btn-small" onclick="resolveEmergencyAdmin('${emergency.id}')">
+                            Mark as Resolved
+                        </button>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        window.resolveEmergencyAdmin = function(emergencyId) {
+            let emergencies = JSON.parse(localStorage.getItem('emergencyAlerts') || '[]');
+            const index = emergencies.findIndex(e => e.id === emergencyId);
+            
+            if (index !== -1) {
+                emergencies[index].status = 'Resolved';
+                emergencies[index].resolvedAt = new Date().toISOString();
+                localStorage.setItem('emergencyAlerts', JSON.stringify(emergencies));
+                
+                showNotification('Emergency alert resolved');
+                loadDashboardData();
+                loadEmergencyAlerts();
+            }
+        };
+
+        // ===== POLICE ACCOUNT MANAGEMENT =====
+        function initializePoliceAccounts() {
+            /**
+             * Initializes police accounts in localStorage if not present
+             * This simulates a database of police station credentials
+             */
+            if (!localStorage.getItem('policeAccounts')) {
+                const defaultAccounts = [
+                    { station: 'Station 1', username: 'admin1', password: 'password123', areas: 'Area A, Area B' },
+                    { station: 'Station 2', username: 'admin2', password: 'password123', areas: 'Area C, Area D' },
+                    { station: 'Station 3', username: 'admin3', password: 'password123', areas: 'Area E, Area F' }
+                ];
+                localStorage.setItem('policeAccounts', JSON.stringify(defaultAccounts));
+            }
+        }
+
+        function loadPoliceAccounts() {
+            initializePoliceAccounts();
+            const accounts = JSON.parse(localStorage.getItem('policeAccounts') || '[]');
+            const container = document.getElementById('policeAccountsList');
+            
+            container.innerHTML = accounts.map(account => `
+                <div class="police-account-card">
+                    <div class="account-header">
+                        <h3>${account.station}</h3>
+                        <span class="account-badge">Active</span>
+                    </div>
+                    <div class="account-details">
+                        <div class="account-detail">
+                            <label>Username:</label>
+                            <span>${account.username}</span>
+                        </div>
+                        <div class="account-detail">
+                            <label>Password:</label>
+                            <span>••••••••</span>
+                        </div>
+                        <div class="account-detail">
+                            <label>Coverage:</label>
+                            <span>${account.areas}</span>
+                        </div>
+                    </div>
+                    <div class="account-actions">
+                        <button class="btn btn-outline-small" onclick="editPoliceAccount('${account.username}')">Edit</button>
+                        <button class="btn btn-outline-small btn-danger" onclick="deletePoliceAccount('${account.username}')">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.showAddPoliceModal = function() {
+            document.getElementById('addPoliceModal').classList.add('show');
+        };
+
+        function closeAddPoliceModal() {
+            document.getElementById('addPoliceModal').classList.remove('show');
+            document.getElementById('addPoliceForm').reset();
+        }
+
+        window.closeAddPoliceModal = closeAddPoliceModal;
+
+        window.addNewPoliceStation = function() {
+            const stationName = document.getElementById('newStationName').value.trim();
+            const username = document.getElementById('newStationUsername').value.trim();
+            const password = document.getElementById('newStationPassword').value;
+            const area = document.getElementById('newStationArea').value.trim();
+            
+            if (!stationName || !username || !password || !area) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            const accounts = JSON.parse(localStorage.getItem('policeAccounts') || '[]');
+            
+            // Check if username already exists
+            if (accounts.some(acc => acc.username === username)) {
+                alert('Username already exists');
+                return;
+            }
+            
+            accounts.push({
+                station: stationName,
+                username: username,
+                password: password,
+                areas: area
+            });
+            
+            localStorage.setItem('policeAccounts', JSON.stringify(accounts));
+            
+            showNotification('New police station added successfully', 'success');
+            closeAddPoliceModal();
+            loadPoliceAccounts();
+        };
+
+        window.editPoliceAccount = function(username) {
+            alert('Edit functionality would open a modal to update credentials (simulation)');
+        };
+
+        window.deletePoliceAccount = function(username) {
+            if (!confirm(`Delete police account: ${username}?`)) {
+                return;
+            }
+            
+            let accounts = JSON.parse(localStorage.getItem('policeAccounts') || '[]');
+            accounts = accounts.filter(acc => acc.username !== username);
+            localStorage.setItem('policeAccounts', JSON.stringify(accounts));
+            
+            showNotification('Police account deleted', 'success');
+            loadPoliceAccounts();
+        };
+
+        // ===== NOTIFICATION =====
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // ===== INITIALIZE =====
+        loadDashboardData();
+    </script>
+</body>
+</html>

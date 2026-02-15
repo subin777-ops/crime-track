@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - CRIME TRACK</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <path d="M16 2L3 9V15C3 22.5 8 28.5 16 30C24 28.5 29 22.5 29 15V9L16 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <circle cx="16" cy="16" r="4" fill="currentColor"/>
+                    </svg>
+                </div>
+                <span class="brand-text">CRIME TRACK</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="citizen-login.html" class="nav-link">Citizen Portal</a>
+                <a href="police-login.html" class="nav-link">Police Portal</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <section class="login-section">
+        <div class="container">
+            <div class="login-wrapper">
+                <div class="login-visual admin-visual">
+                    <div class="visual-bg"></div>
+                    <div class="admin-badge">
+                        <svg width="96" height="96" viewBox="0 0 96 96" fill="none">
+                            <circle cx="48" cy="48" r="44" stroke="currentColor" stroke-width="3"/>
+                            <path d="M48 20L20 36V48C20 64 32 78 48 82C64 78 76 64 76 48V36L48 20Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                            <circle cx="48" cy="44" r="8" fill="currentColor"/>
+                            <path d="M36 60C36 56 41 53 48 53C55 53 60 56 60 60" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h2>System Control Authority</h2>
+                    <p>Administrative access for system-wide management and oversight. Authorized personnel only.</p>
+                    <div class="admin-features">
+                        <div class="admin-feature-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+                                <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+                                <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+                                <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <span>Multi-Station Overview</span>
+                        </div>
+                        <div class="admin-feature-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L3 7V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V7L12 2Z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <span>Full System Access</span>
+                        </div>
+                        <div class="admin-feature-item">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
+                                <path d="M4 20C4 16 7.58 13 12 13C16.42 13 20 16 20 20" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <span>User Management</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="login-form-container">
+                    <div class="form-header">
+                        <h1>Admin Login</h1>
+                        <p>System Control Authority Access</p>
+                    </div>
+
+                    <form id="adminLoginForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="adminUsername">Administrator Username</label>
+                            <input 
+                                type="text" 
+                                id="adminUsername" 
+                                class="form-input" 
+                                placeholder="Enter admin username"
+                                autocomplete="username"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="adminPassword">Password</label>
+                            <input 
+                                type="password" 
+                                id="adminPassword" 
+                                class="form-input" 
+                                placeholder="Enter admin password"
+                                autocomplete="current-password"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="rememberAdmin">
+                            <label for="rememberAdmin">Remember me on this device</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-admin btn-full">
+                            <span>Access Control Panel</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+
+                        <div class="demo-credentials">
+                            <p class="demo-title">Demo Credentials:</p>
+                            <div class="demo-grid">
+                                <div class="demo-item">
+                                    <strong>Username:</strong> superadmin
+                                </div>
+                                <div class="demo-item">
+                                    <strong>Password:</strong> admin@2024
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="security-notice">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="2"/>
+                            <path d="M8 5V9M8 11V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>All admin activities are logged and monitored for security purposes.</span>
+                    </div>
+
+                    <div class="alternate-login">
+                        <p>Regular user? 
+                            <a href="citizen-login.html">Citizen login</a> | 
+                            <a href="police-login.html">Police login</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        /**
+         * ADMIN LOGIN LOGIC
+         * 
+         * This implements dummy authentication for the admin module.
+         * In a production system, this would validate against a secure backend.
+         * 
+         * Features:
+         * - Hardcoded credential validation
+         * - Session storage for admin role
+         * - Redirect to admin dashboard on success
+         * - Role-based access control
+         */
+
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('adminUsername').value.trim();
+            const password = document.getElementById('adminPassword').value;
+
+            // DUMMY AUTHENTICATION
+            // In production, this would be validated via secure backend API
+            const validAdminCredentials = [
+                { username: 'superadmin', password: 'admin@2024' },
+                { username: 'admin', password: 'admin123' },
+                { username: 'systemadmin', password: 'system@2024' }
+            ];
+
+            // Check if credentials match any valid admin account
+            const isValidAdmin = validAdminCredentials.some(cred => 
+                cred.username === username && cred.password === password
+            );
+
+            if (!isValidAdmin) {
+                alert('Invalid admin credentials. Access denied.');
+                return;
+            }
+
+            // Store admin session in sessionStorage for role-based access control
+            sessionStorage.setItem('userRole', 'admin');
+            sessionStorage.setItem('adminUsername', username);
+            sessionStorage.setItem('loginTime', new Date().toISOString());
+
+            // Log admin login (in production, this would be sent to backend)
+            console.log('Admin login:', {
+                username: username,
+                timestamp: new Date().toISOString(),
+                ip: 'simulated' // Would be actual IP in production
+            });
+
+            showNotification('Admin login successful! Redirecting to control panel...');
+
+            // Redirect to admin dashboard
+            setTimeout(() => {
+                window.location.href = 'admin-dashboard.html';
+            }, 1000);
+        });
+
+        // Check if user is already logged in as admin
+        if (sessionStorage.getItem('userRole') === 'admin') {
+            window.location.href = 'admin-dashboard.html';
+        }
+
+        // Notification function
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

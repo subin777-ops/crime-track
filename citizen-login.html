@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Login - CRIME TRACK</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <path d="M16 2L3 9V15C3 22.5 8 28.5 16 30C24 28.5 29 22.5 29 15V9L16 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <circle cx="16" cy="16" r="4" fill="currentColor"/>
+                    </svg>
+                </div>
+                <span class="brand-text">CRIME TRACK</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="citizen-login.html" class="nav-link active">Citizen Portal</a>
+                <a href="police-login.html" class="nav-link nav-link-police">Police Portal</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <section class="login-section">
+        <div class="container">
+            <div class="login-wrapper">
+                <div class="login-visual">
+                    <div class="visual-bg"></div>
+                    <h2>Secure Access</h2>
+                    <p>Your identity is protected with OTP-based verification. We never share your personal information.</p>
+                    <div class="visual-features">
+                        <div class="visual-feature">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L3 7V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V7L12 2Z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <span>End-to-end Encryption</span>
+                        </div>
+                        <div class="visual-feature">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                                <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <span>OTP Verification</span>
+                        </div>
+                        <div class="visual-feature">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <path d="M7 11V7C7 4.79 8.79 3 11 3H13C15.21 3 17 4.79 17 7V11" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <span>Privacy Protected</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="login-form-container">
+                    <div class="form-header">
+                        <h1>Citizen Login</h1>
+                        <p>Enter your mobile number to receive an OTP</p>
+                    </div>
+
+                    <!-- Mobile Number Form -->
+                    <form id="mobileForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="mobileNumber">Mobile Number</label>
+                            <div class="input-wrapper">
+                                <span class="input-prefix">+91</span>
+                                <input 
+                                    type="tel" 
+                                    id="mobileNumber" 
+                                    class="form-input" 
+                                    placeholder="Enter 10-digit number"
+                                    maxlength="10"
+                                    required
+                                >
+                            </div>
+                            <span class="input-hint">We'll send a 6-digit OTP to verify</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span>Send OTP</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </form>
+
+                    <!-- OTP Verification Form (Hidden Initially) -->
+                    <form id="otpForm" class="auth-form" style="display: none;">
+                        <div class="otp-info">
+                            <p>OTP sent to <strong id="displayMobile"></strong></p>
+                            <button type="button" id="editMobile" class="link-btn">Change number</button>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="otpInput">Enter OTP</label>
+                            <div class="otp-inputs">
+                                <input type="text" maxlength="1" class="otp-digit" data-index="0">
+                                <input type="text" maxlength="1" class="otp-digit" data-index="1">
+                                <input type="text" maxlength="1" class="otp-digit" data-index="2">
+                                <input type="text" maxlength="1" class="otp-digit" data-index="3">
+                                <input type="text" maxlength="1" class="otp-digit" data-index="4">
+                                <input type="text" maxlength="1" class="otp-digit" data-index="5">
+                            </div>
+                            <div class="otp-display">
+                                Your OTP is: <strong id="generatedOTP"></strong> (Development Mode)
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span>Verify & Login</span>
+                        </button>
+
+                        <div class="form-footer">
+                            <button type="button" id="resendOTP" class="link-btn">Resend OTP</button>
+                        </div>
+                    </form>
+
+                    <div class="alternate-login">
+                        <p>Police Officer? <a href="police-login.html">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Check if emergency redirect
+        const urlParams = new URLSearchParams(window.location.search);
+        const isEmergency = urlParams.get('emergency') === 'true';
+
+        let generatedOTP = '';
+        let userMobile = '';
+
+        // Mobile Form Submission
+        document.getElementById('mobileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const mobileInput = document.getElementById('mobileNumber');
+            const mobile = mobileInput.value.trim();
+
+            // Validate 10-digit mobile number
+            if (!/^\d{10}$/.test(mobile)) {
+                alert('Please enter a valid 10-digit mobile number');
+                return;
+            }
+
+            userMobile = mobile;
+
+            // Generate random 6-digit OTP
+            generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+
+            // Display OTP (in real app, this would be sent via SMS)
+            document.getElementById('generatedOTP').textContent = generatedOTP;
+            document.getElementById('displayMobile').textContent = '+91 ' + mobile;
+
+            // Hide mobile form, show OTP form
+            document.getElementById('mobileForm').style.display = 'none';
+            document.getElementById('otpForm').style.display = 'block';
+
+            // Focus first OTP input
+            document.querySelector('.otp-digit').focus();
+
+            // Simulate SMS sent notification
+            showNotification('OTP sent successfully to +91 ' + mobile);
+        });
+
+        // OTP Input Auto-focus
+        const otpInputs = document.querySelectorAll('.otp-digit');
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('input', function(e) {
+                // Only allow numbers
+                this.value = this.value.replace(/[^0-9]/g, '');
+                
+                // Move to next input
+                if (this.value.length === 1 && index < otpInputs.length - 1) {
+                    otpInputs[index + 1].focus();
+                }
+            });
+
+            input.addEventListener('keydown', function(e) {
+                // Move to previous on backspace
+                if (e.key === 'Backspace' && this.value === '' && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+            });
+
+            // Handle paste
+            input.addEventListener('paste', function(e) {
+                e.preventDefault();
+                const pastedData = e.clipboardData.getData('text').slice(0, 6);
+                const digits = pastedData.split('');
+                digits.forEach((digit, i) => {
+                    if (otpInputs[i]) {
+                        otpInputs[i].value = digit;
+                    }
+                });
+                if (digits.length === 6) {
+                    otpInputs[5].focus();
+                }
+            });
+        });
+
+        // OTP Form Submission
+        document.getElementById('otpForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get entered OTP
+            let enteredOTP = '';
+            otpInputs.forEach(input => {
+                enteredOTP += input.value;
+            });
+
+            // Validate OTP
+            if (enteredOTP.length !== 6) {
+                alert('Please enter complete 6-digit OTP');
+                return;
+            }
+
+            if (enteredOTP !== generatedOTP) {
+                alert('Invalid OTP. Please try again.');
+                otpInputs.forEach(input => input.value = '');
+                otpInputs[0].focus();
+                return;
+            }
+
+            // Store session
+            sessionStorage.setItem('userRole', 'citizen');
+            sessionStorage.setItem('userMobile', userMobile);
+            sessionStorage.setItem('loginTime', new Date().toISOString());
+
+            // Redirect based on emergency status
+            if (isEmergency) {
+                sessionStorage.setItem('emergencyMode', 'true');
+            }
+
+            showNotification('Login successful! Redirecting...');
+            setTimeout(() => {
+                window.location.href = 'citizen-dashboard.html';
+            }, 1000);
+        });
+
+        // Edit Mobile Number
+        document.getElementById('editMobile').addEventListener('click', function() {
+            document.getElementById('otpForm').style.display = 'none';
+            document.getElementById('mobileForm').style.display = 'block';
+            document.getElementById('mobileNumber').value = '';
+            document.getElementById('mobileNumber').focus();
+        });
+
+        // Resend OTP
+        document.getElementById('resendOTP').addEventListener('click', function() {
+            // Generate new OTP
+            generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+            document.getElementById('generatedOTP').textContent = generatedOTP;
+            
+            // Clear inputs
+            otpInputs.forEach(input => input.value = '');
+            otpInputs[0].focus();
+
+            showNotification('New OTP sent to +91 ' + userMobile);
+        });
+
+        // Notification function
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

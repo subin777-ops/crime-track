@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Dashboard - CRIME TRACK</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <path d="M16 2L3 9V15C3 22.5 8 28.5 16 30C24 28.5 29 22.5 29 15V9L16 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <circle cx="16" cy="16" r="4" fill="currentColor"/>
+                    </svg>
+                </div>
+                <span class="brand-text">CRIME TRACK</span>
+            </div>
+            <div class="nav-links">
+                <span class="user-info">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="2"/>
+                        <path d="M4 17C4 14 6.5 12 10 12C13.5 12 16 14 16 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span id="userMobileDisplay"></span>
+                </span>
+                <button id="logoutBtn" class="btn btn-outline-small">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard-section">
+        <div class="container">
+            <!-- Welcome Header -->
+            <div class="dashboard-header">
+                <div>
+                    <h1 class="dashboard-title">Welcome Back</h1>
+                    <p class="dashboard-subtitle">Manage your reports and stay safe</p>
+                </div>
+            </div>
+
+            <!-- Emergency Alert Banner (if emergency mode) -->
+            <div id="emergencyBanner" class="emergency-banner" style="display: none;">
+                <div class="emergency-banner-content">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 8V13M12 16V17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <div>
+                        <strong>Emergency Mode Activated</strong>
+                        <p>You can quickly send an emergency alert to the nearest police station</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Cards -->
+            <div class="action-cards">
+                <!-- Emergency SOS Card -->
+                <div class="action-card emergency-card">
+                    <div class="emergency-pulse"></div>
+                    <div class="card-icon-large emergency-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+                            <path d="M16 10V18M16 22V24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">Emergency SOS</h2>
+                    <p class="card-description">Send immediate alert to nearest police station with your location</p>
+                    <button id="emergencyBtn" class="btn btn-emergency btn-large">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 3V10M10 10V17M10 10H17M10 10H3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                        <span>Activate Emergency Alert</span>
+                    </button>
+                    <p class="card-note">For life-threatening emergencies, call <strong>100</strong></p>
+                </div>
+
+                <!-- Report Crime Card -->
+                <div class="action-card">
+                    <div class="card-icon-large">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <rect x="6" y="4" width="20" height="24" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <path d="M10 12H22M10 17H22M10 22H18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">Report New Crime</h2>
+                    <p class="card-description">File a detailed report with evidence and incident information</p>
+                    <a href="report.html" class="btn btn-primary btn-large">
+                        <span>File Report</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- View Reports Card -->
+                <div class="action-card">
+                    <div class="card-icon-large">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M4 8H28M4 16H28M4 24H28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="8" cy="8" r="2" fill="currentColor"/>
+                            <circle cx="8" cy="16" r="2" fill="currentColor"/>
+                            <circle cx="8" cy="24" r="2" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">My Report History</h2>
+                    <p class="card-description">Track status and view all your submitted reports</p>
+                    <button id="viewHistoryBtn" class="btn btn-outline btn-large">
+                        <span>View History</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Report History Section -->
+            <div id="historySection" class="history-section" style="display: none;">
+                <div class="section-header-with-action">
+                    <h2 class="section-title">Your Reports</h2>
+                    <div class="filter-group">
+                        <select id="locationFilter" class="filter-select">
+                            <option value="">All Locations</option>
+                            <option value="Area A">Area A</option>
+                            <option value="Area B">Area B</option>
+                            <option value="Area C">Area C</option>
+                            <option value="Area D">Area D</option>
+                            <option value="Area E">Area E</option>
+                            <option value="Area F">Area F</option>
+                        </select>
+                        <button id="hideHistoryBtn" class="btn btn-outline-small">Close</button>
+                    </div>
+                </div>
+                <div id="reportsList" class="reports-list">
+                    <!-- Reports will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Modal -->
+    <div id="emergencyModal" class="modal">
+        <div class="modal-content modal-emergency">
+            <div class="modal-header">
+                <h2>⚠️ Emergency Alert Confirmation</h2>
+            </div>
+            <div class="modal-body">
+                <p class="modal-question">Are you in immediate danger?</p>
+                <p class="modal-info">This will send a high-priority alert to the nearest police station with your location.</p>
+                
+                <div class="form-group">
+                    <label for="emergencyLocation">Your Current Location</label>
+                    <select id="emergencyLocation" class="form-input" required>
+                        <option value="">Select your area...</option>
+                        <option value="Area A">Area A - Central District</option>
+                        <option value="Area B">Area B - Market Area</option>
+                        <option value="Area C">Area C - East District</option>
+                        <option value="Area D">Area D - Residential Zone</option>
+                        <option value="Area E">Area E - West District</option>
+                        <option value="Area F">Area F - Industrial Area</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="emergencyDetails">Brief Description (Optional)</label>
+                    <textarea 
+                        id="emergencyDetails" 
+                        class="form-input" 
+                        rows="3" 
+                        placeholder="What's happening? (Optional but helpful)"
+                    ></textarea>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="cancelEmergency" class="btn btn-outline">Cancel</button>
+                <button id="confirmEmergency" class="btn btn-emergency">
+                    Send Emergency Alert
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check authentication
+        const userRole = sessionStorage.getItem('userRole');
+        const userMobile = sessionStorage.getItem('userMobile');
+
+        if (userRole !== 'citizen' || !userMobile) {
+            window.location.href = 'citizen-login.html';
+        }
+
+        // Display user mobile
+        document.getElementById('userMobileDisplay').textContent = '+91 ' + userMobile;
+
+        // Check emergency mode
+        const emergencyMode = sessionStorage.getItem('emergencyMode');
+        if (emergencyMode === 'true') {
+            document.getElementById('emergencyBanner').style.display = 'flex';
+            sessionStorage.removeItem('emergencyMode'); // Clear after showing
+        }
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            sessionStorage.clear();
+            window.location.href = 'index.html';
+        });
+
+        // Location to Station mapping (used for routing reports and emergencies)
+        const locationToStation = {
+            'Area A': 'Station 1',
+            'Area B': 'Station 1',
+            'Area C': 'Station 2',
+            'Area D': 'Station 2',
+            'Area E': 'Station 3',
+            'Area F': 'Station 3'
+        };
+
+        // Emergency Button
+        document.getElementById('emergencyBtn').addEventListener('click', function() {
+            document.getElementById('emergencyModal').classList.add('show');
+        });
+
+        document.getElementById('cancelEmergency').addEventListener('click', function() {
+            document.getElementById('emergencyModal').classList.remove('show');
+        });
+
+        document.getElementById('confirmEmergency').addEventListener('click', function() {
+            const location = document.getElementById('emergencyLocation').value;
+            const details = document.getElementById('emergencyDetails').value.trim();
+
+            if (!location) {
+                alert('Please select your current location');
+                return;
+            }
+
+            // Generate emergency alert
+            const assignedStation = locationToStation[location];
+            const emergencyId = 'EMG-' + Date.now();
+            const timestamp = new Date().toISOString();
+
+            const emergencyAlert = {
+                id: emergencyId,
+                type: 'EMERGENCY',
+                citizenMobile: userMobile,
+                location: location,
+                details: details || 'Emergency assistance required',
+                assignedStation: assignedStation,
+                timestamp: timestamp,
+                status: 'Active',
+                priority: 'HIGH'
+            };
+
+            // Store in localStorage
+            let emergencies = JSON.parse(localStorage.getItem('emergencyAlerts') || '[]');
+            emergencies.push(emergencyAlert);
+            localStorage.setItem('emergencyAlerts', JSON.stringify(emergencies));
+
+            // Close modal
+            document.getElementById('emergencyModal').classList.remove('show');
+
+            // Show confirmation
+            showNotification(`Emergency alert sent to ${assignedStation}. Help is on the way!`, 'success');
+
+            // Clear form
+            document.getElementById('emergencyLocation').value = '';
+            document.getElementById('emergencyDetails').value = '';
+        });
+
+        // View History
+        document.getElementById('viewHistoryBtn').addEventListener('click', function() {
+            document.getElementById('historySection').style.display = 'block';
+            loadReports();
+        });
+
+        document.getElementById('hideHistoryBtn').addEventListener('click', function() {
+            document.getElementById('historySection').style.display = 'none';
+        });
+
+        // Location Filter
+        document.getElementById('locationFilter').addEventListener('change', function() {
+            loadReports();
+        });
+
+        // Load and display reports
+        function loadReports() {
+            const reportsList = document.getElementById('reportsList');
+            const locationFilter = document.getElementById('locationFilter').value;
+            
+            // Get all reports from localStorage
+            let allReports = JSON.parse(localStorage.getItem('crimeReports') || '[]');
+
+            // Filter by current user's mobile
+            let userReports = allReports.filter(report => report.citizenMobile === userMobile);
+
+            // Apply location filter if selected
+            if (locationFilter) {
+                userReports = userReports.filter(report => report.location === locationFilter);
+            }
+
+            // Sort by timestamp (newest first)
+            userReports.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+            if (userReports.length === 0) {
+                reportsList.innerHTML = '<div class="empty-state">No reports found</div>';
+                return;
+            }
+
+            reportsList.innerHTML = userReports.map(report => `
+                <div class="report-card">
+                    <div class="report-header">
+                        <div>
+                            <h3 class="report-title">${report.crimeTitle}</h3>
+                            <p class="report-id">ID: ${report.crimeId}</p>
+                        </div>
+                        <span class="status-badge status-${report.status.toLowerCase().replace(' ', '-')}">${report.status}</span>
+                    </div>
+                    <div class="report-details">
+                        <div class="detail-item">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M8 8C9.66 8 11 6.66 11 5C11 3.34 9.66 2 8 2C6.34 2 5 3.34 5 5C5 6.66 6.34 8 8 8ZM8 9.5C5.67 9.5 1 10.67 1 13V14.5H15V13C15 10.67 10.33 9.5 8 9.5Z" fill="currentColor"/>
+                            </svg>
+                            <span>${report.location}</span>
+                        </div>
+                        <div class="detail-item">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M8 1C6.34 1 5 2.34 5 4C5 5.66 6.34 7 8 7C9.66 7 11 5.66 11 4C11 2.34 9.66 1 8 1ZM8 13C5.33 13 3 11.21 3 9V7H13V9C13 11.21 10.67 13 8 13Z" fill="currentColor"/>
+                            </svg>
+                            <span>${report.assignedStation}</span>
+                        </div>
+                        <div class="detail-item">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M8 1.5C4.96 1.5 2.5 3.96 2.5 7C2.5 10.04 4.96 12.5 8 12.5C11.04 12.5 13.5 10.04 13.5 7C13.5 3.96 11.04 1.5 8 1.5ZM8 11C5.79 11 4 9.21 4 7C4 4.79 5.79 3 8 3C10.21 3 12 4.79 12 7C12 9.21 10.21 11 8 11ZM8.5 4.5H7.25V7.75L10.13 9.42L10.75 8.42L8.5 7.08V4.5Z" fill="currentColor"/>
+                            </svg>
+                            <span>${new Date(report.timestamp).toLocaleString()}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Notification function
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
